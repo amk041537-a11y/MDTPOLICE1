@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة القيادات | RESPECT-MDT</title>
+    <style>
+        body { font-family: 'Segoe UI'; background: #0f172a; color: white; display: flex; justify-content: center; padding: 20px; }
+        .panel { width: 100%; max-width: 450px; background: #1e293b; padding: 25px; border-radius: 15px; box-shadow: 0 10px 15px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #38bdf8; border-bottom: 2px solid #334155; padding-bottom: 15px; }
+        .input-box { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #94a3b8; font-size: 0.9rem; }
+        input { width: 94%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; margin-bottom: 10px; }
+        button { width: 100%; padding: 12px; background: #0284c7; border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        button:hover { background: #0369a1; }
+    </style>
+</head>
+<body>
+
+    <div class="panel">
+        <h2>⭐ لوحة تحكم القيادات</h2>
+        
+        <div class="input-box">
+            <label>إرسال خبر عاجل (كتابة):</label>
+            <input type="text" id="nIn"><button onclick="sendData('news', 'nIn')">إرسال الخبر</button>
+        </div>
+
+        <div class="input-box">
+            <label>إرسال أمر قيادة (كتابة):</label>
+            <input type="text" id="oIn"><button onclick="sendData('orders', 'oIn')">إرسال الأمر</button>
+        </div>
+
+        <div class="input-box">
+            <label>ترقية شخص (كتابة):</label>
+            <input type="text" id="pIn"><button onclick="sendData('promos', 'pIn')">إرسال الترقية</button>
+        </div>
+
+        <div class="input-box">
+            <label>تنتيل شخص (كتابة):</label>
+            <input type="text" id="dIn"><button onclick="sendData('demos', 'dIn')">إرسال التنتيل</button>
+        </div>
+    </div>
+
+    <script>
+        function sendData(category, inputId) {
+            const val = document.getElementById(inputId).value;
+            if(!val) return;
+
+            // حفظ البيانات في المخزن المشترك
+            let data = JSON.parse(localStorage.getItem('RESPECT_STORAGE')) || { news:[], orders:[], promos:[], demos:[], cases:[] };
+            data[category].push(val);
+            localStorage.setItem('RESPECT_STORAGE', JSON.stringify(data));
+            
+            document.getElementById(inputId).value = '';
+            alert("✔️ تم الإرسال بنجاح لملف الجنود.");
+        }
+    </script>
+</body>
+</html>
